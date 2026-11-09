@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: LicenseRef-NVIDIA-2022-03-22
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv*/
+.pytest_cache/
+# The compiled PIBT extension (built at install)
+src/cuarms/_pibt_native.c
+src/cuarms/*.so
+# Example outputs
+applications/plans/
+output/

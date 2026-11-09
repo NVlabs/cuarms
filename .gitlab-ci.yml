@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: LicenseRef-NVIDIA-2022-03-22
+# Checks that need no GPU: license headers, byte-compilation, and a lock in sync with
+# pyproject.toml. The planner's tests need a GPU; run them locally (README, Tests).
+check:
+  tags: [os-linux, arch-amd64]  # SRL's runners (srl/gitlab_ci_yamls)
+  image: python:3.11-slim
+  variables:
+    GIT_LFS_SKIP_SMUDGE: "1"
+  script:
+    - missing=$(find src tests examples -name '*.py' -o -name '*.pyx' | xargs grep -L 'SPDX-License-Identifier' || true)
+    - test -z "$missing" || { echo "no SPDX header:"; echo "$missing"; exit 1; }
+    - python -m compileall -q src tests examples
+    - pip install -q uv==0.11.15 && uv lock --check

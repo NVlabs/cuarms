@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: LicenseRef-NVIDIA-2022-03-22
+.git
+.venv*
+**/__pycache__
+**/*.so
+src/cuarms/_pibt_native.c
+build
+dist
+output
+applications/plans

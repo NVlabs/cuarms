@@ -1,0 +1,78 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: LicenseRef-NVIDIA-2022-03-22
+# cuArms: GPU multi-arm motion planning (the API and the planner core).
+[build-system]
+requires = ["setuptools>=84.2.1", "Cython==3.2.4"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cuarms"
+version = "0.1.0"
+description = "cuArms: anytime multi-arm motion planning on the GPU (roadmaps, LaCAM/PIBT, refinement)"
+readme = "README.md"
+authors = [{name = "NVIDIA Seattle Robotics Lab"}]
+license = "LicenseRef-NVIDIA-2022-03-22"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "scipy",
+  "torch>=2.11",  # the oldest torch the tests run on
+  # The fused sphere kernels; CPU-only torch installs fall back to the torch reference.
+  "triton; platform_system == 'Linux'",
+  "nvidia-curobo>=0.8.0",  # plus its CUDA backend: the cu12 or cu13 extra
+  "trimesh",
+  "yourdfpy",
+  # Security floors for transitive image, locking, and HTTP dependencies.
+  "pillow>=13.0.0",
+  "filelock>=4.2.4",
+  "certifi>=2026.10.23",
+]
+
+[project.optional-dependencies]
+# cuRobo's CUDA backend, matching torch's CUDA (with uv, torch comes from PyTorch's index for it).
+cu12 = ["torch>=2.11", "nvidia-curobo[cu12]>=0.8.0"]
+cu13 = ["torch>=2.11", "nvidia-curobo[cu13]>=0.8.0"]
+# cuarms.api.render: trimesh's viewer (pyglet with OpenGL), labels, and videos.
+render = [
+  "pyglet<2",
+  "matplotlib",
+  "imageio",
+]
+test = [
+  "pytest",
+  "pyyaml",
+]
+
+[tool.uv]
+conflicts = [[{extra = "cu12"}, {extra = "cu13"}]]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+nvidia-curobo = { git = "https://github.com/NVlabs/curobo.git", rev = "a35a708ecfbb26eb9ab2d7ef22c65919c4fae4a9" }
+torch = [
+  {index = "pytorch-cu128", extra = "cu12"},
+  {index = "pytorch-cu130", extra = "cu13"},
+]
+
+[tool.setuptools]
+ext-modules = [
+  {name = "cuarms._pibt_native", sources = ["src/cuarms/_pibt_native.pyx"]},
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["*_test.py", "test_*.py"]
+markers = ["slow: real-scene perf gates (scene build + solve; minutes; deselect with -m \"not slow\")"]
