@@ -22,6 +22,7 @@ WORKDIR /opt/cuarms
 # Dependencies first, so source edits rebuild only the last layer; uv's download cache is a
 # BuildKit cache mount, kept out of the image.
 COPY pyproject.toml uv.lock README.md LICENSE THIRD_PARTY_NOTICES.md ./
+COPY LICENSES LICENSES
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-install-project --extra ${CUDA} --extra render --extra test
 COPY src src

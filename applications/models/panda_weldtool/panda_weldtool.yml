@@ -1,5 +1,6 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: LicenseRef-NVIDIA-2022-03-22
+# The NVIDIA SPDX identifier above applies to NVIDIA-authored contributions only. The derived third-party material retains the terms identified below.
 # Derived from the Franka Emika Panda description (franka_ros via cuRobo, Apache-2.0), VAMP's Panda collision spheres (Apache-2.0), and RoboBallet's weld tool (Google LLC, CC-BY-4.0). See THIRD_PARTY_NOTICES.md.
 robot_cfg:
   kinematics:

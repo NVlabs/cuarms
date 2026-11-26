@@ -19,6 +19,20 @@ International License (CC-BY)" (https://creativecommons.org/licenses/by/4.0/lega
 files above are converted from RoboBallet's materials (meshes copied; scenes, targets, and IK
 solutions re-saved as arrays).
 
+## Rendered demonstration GIFs
+
+`docs/media/tabletop_pack4.gif` and `docs/media/roboballet_4r10t.gif` were
+rendered directly with cuArms. Their creator confirmed that the scene assets used
+for these two animations were limited to the Panda model and RoboBallet's Panda
+welding workcell, with no additional third-party models, textures or images.
+
+The depicted Franka/Panda material retains its Apache-2.0 terms. The depicted
+RoboBallet weld-tool and workcell material is attributed to Google LLC,
+Copyright 2025, under CC-BY-4.0. See the source references, adaptations and
+retained notices below, and the complete license texts in
+`LICENSES/Apache-2.0.txt` and `LICENSES/CC-BY-4.0.txt`. Rendering the animations
+with cuArms does not replace the underlying materials' third-party terms.
+
 ## Dependencies with notable terms
 
 - **Video encoders** are not shipped or required. GIF output works as installed; other video

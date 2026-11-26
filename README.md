@@ -44,7 +44,7 @@ With [uv](https://docs.astral.sh/uv/) (recommended), pick the CUDA version your 
 supports:
 
 ```bash
-git clone -b dev https://gitlab-master.nvidia.com/srl/cuarms.git && cd cuarms   # NVIDIA-internal for now
+git clone https://github.com/NVlabs/cuarms.git && cd cuarms
 uv sync --extra cu13 --extra render     # or --extra cu12; render: images and videos
 source .venv/bin/activate
 ```
